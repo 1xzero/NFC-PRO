@@ -176,18 +176,7 @@ background:radial-gradient(50% 50% at 50% 100%,rgba(40,120,255,.3),transparent 7
 </style>
 </head>
 <body>
-<!--
- ============ دليل التعديل (كل المسارات واللينكات هنا في الـ HTML مش في الجافاسكريبت) ============
- حط الصور في فولدر "images" جنب ملف index.html بالأسماء دي (أو غيّر src في الأماكن المكتوبة تحتها):
-   images/arduino-uno.jpg   (بتظهر في الهيرو وفي فصل الهاردوير الأول - ابحث عن arduino-uno.jpg)
-   images/rc522.jpg         (قسم الفكرة + فصل RC522)
-   images/rfid-cards.jpg    images/breadboard.jpg    images/buzzer.jpg    images/jumper-wires.jpg
-   images/final-bg.jpg      (خلفية آخر الصفحة)
-   images/team/yousef.jpg   images/team/abdulla.jpg  images/team/momoud.jpg
- لينكات LinkedIn: ابحث عن YOUR_ واستبدل كل واحد باللينك الكامل (مرتين لكل شخص: قسم الفريق + الفوتر).
- لو صورة ماظهرتش هيظهر مربع مكتوب عليه اسمها = المسار غلط.
- ==================================================================================================
--->
+
 <div id="prog"></div>
 <nav>
  <a class="logo" href="#hero">NFC ATTEND</a>
@@ -200,18 +189,18 @@ background:radial-gradient(50% 50% at 50% 100%,rgba(40,120,255,.3),transparent 7
   <p class="label">Engineering · IoT · Embedded Systems</p>
   <h1 class="sg"><span class="ln"><span>NFC</span></span><span class="ln"><span><em>ATTEND</em></span></span></h1>
   <p class="sub">A Smarter Approach to Attendance Management.</p>
-  <p class="muted" style="max-width:520px">Bringing RFID technology, embedded systems, real-time communication, and intelligent data management together.</p>
+  <p class="muted" style="max-width:620px"> Bringing RFID technology, embedded systems, real-time communication, and intelligent data management together.</p>
  </div>
  <div class="hero-img">
-  <!-- مسار صورة Arduino UNO: غيّر الاسم لو الملف اسمه مختلف -->
+  
 <img src="image-7-1024x683.png" data-label="Arduino UNO" alt="Arduino UNO R3 microcontroller board" fetchpriority="high">
   <span class="tag t1">Arduino UNO R3</span><span class="tag t2">RFID RC522 · 13.56 MHz</span>
  </div>
- <div class="scroll"><i></i>Scroll</div>
+ <div class="scroll"><i></i></div>
 </header>
 
 <section id="intro">
- <div class="vis"><!-- مسار صورة RFID RC522: غيّر الاسم لو الملف اسمه مختلف -->
+ <div class="vis">
 <img src="rf.webp" data-label="RFID RC522" alt="RFID RC522 reader module" loading="lazy"><b>RFID / 13.56 MHz</b></div>
  <div>
   <p class="label">01 — The Idea</p>
@@ -226,17 +215,11 @@ background:radial-gradient(50% 50% at 50% 100%,rgba(40,120,255,.3),transparent 7
  <div class="hw-wrap">
   <div class="stage"><div class="frame">
    <span class="cnt"><b id="cn">01</b> / 06</span>
-   <!-- مسار صورة Arduino UNO: غيّر الاسم لو الملف اسمه مختلف -->
 <img src="uno.jpg" data-label="Arduino UNO" alt="Arduino UNO R3" class="on">
-   <!-- مسار صورة RFID RC522: غيّر الاسم لو الملف اسمه مختلف -->
 <img src="RFID.jpg" data-label="RFID RC522" alt="RFID RC522 module" loading="lazy">
-   <!-- مسار صورة RFID Cards: غيّر الاسم لو الملف اسمه مختلف -->
 <img src="tags.avif" data-label="RFID Cards" alt="RFID cards" loading="lazy">
-   <!-- مسار صورة Breadboard: غيّر الاسم لو الملف اسمه مختلف -->
 <img src="breadboard.webp" data-label="Breadboard" alt="Solderless breadboard" loading="lazy">
-   <!-- مسار صورة Buzzer: غيّر الاسم لو الملف اسمه مختلف -->
 <img src="Buzzer.avif" data-label="Buzzer" alt="Electronic buzzer" loading="lazy">
-   <!-- مسار صورة Jumper Wires: غيّر الاسم لو الملف اسمه مختلف -->
 <img src="JUM.jpg" data-label="Jumper Wires" alt="Jumper wires" loading="lazy">
   </div></div>
   <div class="steps">
@@ -330,38 +313,31 @@ background:radial-gradient(50% 50% at 50% 100%,rgba(40,120,255,.3),transparent 7
  <p class="label">09 — Team</p><h2 class="h2" style="margin-top:22px">The People Behind NFC Attend.</h2>
  <div class="people">
   <div class="person"><div class="ph">
-   <!-- مسار صورة Yousef Shaheen: حطها في images/team/ وغيّر الاسم لو لزم -->
-   <img src="shaheen.jpeg" data-label="Photo: Yousef Shaheen" alt="Portrait of Yousef Shaheen" loading="lazy"></div>
+   <img src="src/team/shaheen.jpeg" data-label="Photo: Yousef Shaheen" alt="Portrait of Yousef Shaheen" loading="lazy"></div>
    <h3>Yousef Shaheen</h3>
-   <!-- لينك LinkedIn بتاع Yousef Shaheen: امسح YOUR_... واكتب اللينك الكامل -->
    <a href="https://www.linkedin.com/in/yousef-shaheen-5b3a433b7" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <div class="person"><div class="ph">
-   <!-- مسار صورة Abdulla Ahmed: حطها في images/team/ وغيّر الاسم لو لزم -->
-   <img src="abdaa.jpeg" data-label="Photo: Abdulla Ahmed" alt="Portrait of Abdulla Ahmed" loading="lazy"></div>
+   <img src="src/team/abdaa.jpeg" data-label="Photo: Abdulla Ahmed" alt="Portrait of Abdulla Ahmed" loading="lazy"></div>
    <h3>Abdulla Ahmed</h3>
-   <!-- لينك LinkedIn بتاع Abdulla Ahmed: امسح YOUR_... واكتب اللينك الكامل -->
    <a href="https://www.linkedin.com/in/abdullah-ahmed-shehatah?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <div class="person"><div class="ph">
-   <!-- مسار صورة Momoud: حطها في images/team/ وغيّر الاسم لو لزم -->
-   <img src="el.jpeg" data-label="Photo: Momoud" alt="Portrait of Momoud" loading="lazy"></div>
-   <h3>Momoud Elgazar</h3>
-   <!-- لينك LinkedIn بتاع Momoud: امسح YOUR_... واكتب اللينك الكامل -->
+   
+   <img src="src/team/Mahmoud.jpg" data-label="Photo: Mahmoud" alt="Portrait of Mahmoud" loading="lazy"></div>
+   <h3>Mahmoud  </h3>
    <a href="https://linkedin.com/in/iprof0" target="_blank" rel="noopener">LinkedIn ↗</a></div>
  </div>
 </section>
 
 <footer id="final">
- <div class="bgimg"><!-- مسار صورة Final background: غيّر الاسم لو الملف اسمه مختلف -->
 <img src="NFC Attend RFID Demo Setup.png" data-label="Final background" alt="" loading="lazy"></div>
  <div>
   <h2 class="sg">More Than Attendance. A Step Toward Intelligent Systems.</h2>
   <p>NFC Attend represents our exploration of embedded systems, RFID technology, IoT, automation, and data management. It is a practical step toward building more connected and intelligent solutions.</p>
   <div class="big">NFC ATTEND</div>
   <div class="foot"><span>Designed &amp; Developed by the NFC Attend Team.</span><div class="lk">
-   <!-- لينكات LinkedIn في الفوتر: نفس لينكات الفريق فوق -->
    <a href="https://www.linkedin.com/in/yousef-shaheen-5b3a433b7" target="_blank" rel="noopener">Yousef Shaheen</a>
    <a href="https://www.linkedin.com/in/abdullah-ahmed-shehatah?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">Abdulla Ahmed</a>
-   <a href="https://linkedin.com/in/iprof0" target="_blank" rel="noopener">Momoud</a></div><button id="top">↑ Back to top</button></div>
+   <a href="https://linkedin.com/in/iprof0" target="_blank" rel="noopener">Mahmoud  </a></div><button id="top">↑ Back to top</button></div>
  </div>
 </footer>
 
@@ -371,13 +347,11 @@ background:radial-gradient(50% 50% at 50% 100%,rgba(40,120,255,.3),transparent 7
 <script>
 const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const ph = t => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><rect width='600' height='600' fill='#101827'/><path d='M0 300H600M300 0V600' stroke='#1d2b45'/><rect x='150' y='200' width='300' height='200' fill='none' stroke='#00D9FF' stroke-dasharray='6 8'/><text x='300' y='310' fill='#A1ADBD' font-family='sans-serif' font-size='22' text-anchor='middle'>${t}</text></svg>`);
-// لو مسار صورة غلط، يظهر placeholder باسمها (التعديل بيتم في الـ HTML مش هنا)
 $$("img[data-label]").forEach(i=>{
  const fail=()=>{ if(i.dataset.f)return; i.dataset.f=1; i.src=ph(i.dataset.label+" - check path in HTML");
   const box=i.closest(".ph"); if(box&&!$(".ph-note",box))box.insertAdjacentHTML("beforeend",'<span class="ph-note">Placeholder - set the photo path in the HTML</span>')};
  i.addEventListener("error",fail); if(i.complete&&i.naturalWidth===0)fail();
 });
-// لينكات LinkedIn اللي لسه YOUR_ تتعطل لحد ما تتغير
 $$('a[href^="YOUR_"]').forEach(a=>{a.removeAttribute("href");a.style.opacity=.5;a.title="Add the LinkedIn link in the HTML"});
 
 const burger=$("#burger"),menu=$("#menu");
