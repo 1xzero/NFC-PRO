@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC ATTEND — Intelligent Attendance Through RFID Technology</title>
+<meta name="description" content="NFC Attend: an RFID-based smart attendance system with Arduino UNO, RC522, Telegram, Excel and a raw Data Lake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080C16;--bg2:#101827;--navy:#0B1425;--cy:#00D9FF;--bl:#2878FF;--tx:#F4F7FC;--tx2:#A1ADBD;--line:rgba(161,173,189,.18);--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--tx);font:300 clamp(15px,1.1vw,18px)/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.sg{font-family:'Space Grotesk',sans-serif;font-weight:500;line-height:.98;letter-spacing:-.03em}
+img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.label{font:500 11px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--cy)}
+.muted{color:var(--tx2)}
+.h2{font-size:clamp(34px,6.2vw,96px)}
+section{position:relative}
+.wrap{padding:0 var(--pad)}
+.ln{display:block;overflow:hidden}.ln>span{display:block}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);mix-blend-mode:normal;background:linear-gradient(var(--bg),transparent)}
+nav .logo{font:700 15px 'Space Grotesk';letter-spacing:.14em;text-decoration:none}
+nav ul{display:flex;gap:32px;list-style:none}
+nav a{font-size:13px;text-decoration:none;color:var(--tx2);transition:color .3s}nav a:hover{color:var(--tx)}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--tx);padding:8px 14px;border-radius:99px;font:inherit;font-size:12px;cursor:pointer}
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--cy);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+/* hero */
+#hero{min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2vw;padding:120px var(--pad) 80px;overflow:hidden;
+background:radial-gradient(60% 60% at 75% 50%,rgba(40,120,255,.22),transparent 70%),var(--bg)}
+#hero h1{font-size:clamp(56px,11vw,190px);margin:22px 0 28px}
+#hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--cy)}
+.sub{font:500 clamp(18px,2vw,28px)/1.25 'Space Grotesk';max-width:560px;margin-bottom:18px}
+.hero-img{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero-img img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 60px rgba(0,217,255,.18));will-change:transform}
+.hero-img .tag{position:absolute;font:500 10px Inter;letter-spacing:.15em;text-transform:uppercase;color:var(--tx2);padding-left:44px}
+.hero-img .tag:before{content:"";position:absolute;left:0;top:50%;width:36px;height:1px;background:var(--cy)}
+.t1{top:14%;left:2%}.t2{bottom:16%;right:0}
+.scroll{position:absolute;left:var(--pad);bottom:28px;display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx2)}
+.scroll i{width:1px;height:46px;background:linear-gradient(var(--cy),transparent);animation:dr 2s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* intro */
+#intro{padding:20vh var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:6vw;align-items:center}
+#intro .vis{clip-path:inset(0 0 0 0);overflow:hidden;aspect-ratio:4/5;background:var(--bg2);position:relative}
+#intro .vis img{width:100%;height:100%;object-fit:cover;transform:scale(1.2)}
+#intro .vis b{position:absolute;left:18px;bottom:18px;font:500 11px Inter;letter-spacing:.18em;color:var(--cy)}
+#intro p.lead{font-size:clamp(17px,1.6vw,24px);color:var(--tx2);margin:36px 0;max-width:620px}
+.keys{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13px;color:var(--tx2)}
+.keys span:before{content:"/ ";color:var(--cy)}
+/* hardware */
+#hw{background:var(--navy);padding-top:16vh}
+#hw .head{padding:0 var(--pad) 10vh;max-width:1300px}
+.hw-wrap{display:grid;grid-template-columns:1.1fr 1fr;padding:0 var(--pad)}
+.stage{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.stage .frame{position:relative;width:100%;aspect-ratio:1;max-height:78vh;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stage .frame:before,.stage .frame:after{content:"";position:absolute;width:14px;height:14px;border:solid var(--cy);border-width:1px 1px 0 0;right:0;top:0}
+.stage .frame:after{border-width:0 0 1px 1px;right:auto;left:0;top:auto;bottom:0}
+.stage img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;opacity:0;transform:scale(.9);transition:opacity .7s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage .cnt{position:absolute;right:0;top:-34px;font:500 12px 'Space Grotesk';color:var(--tx2)}
+.steps .st{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-left:4vw;max-width:560px}
+.steps .n{font:500 12px Inter;letter-spacing:.2em;color:var(--cy);margin-bottom:20px}
+.steps h3{font-size:clamp(36px,5vw,76px);margin-bottom:24px}
+.steps p{color:var(--tx2);font-size:clamp(16px,1.4vw,21px)}
+.spec{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.spec span{border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:11px;letter-spacing:.1em;color:var(--tx2);text-transform:uppercase}
+/* flow */
+#flow{padding:22vh var(--pad) 14vh}
+#flow .top{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-bottom:12vh;align-items:end}
+.track{position:relative;margin-left:min(18vw,260px)}
+.track .rail{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--line)}
+.track .rail i{position:absolute;inset:0;background:var(--cy);transform:scaleY(0);transform-origin:top}
+.stg{position:relative;padding:5vh 0 5vh 7vw;display:grid;grid-template-columns:minmax(120px,18vw) 1fr;align-items:baseline;gap:3vw}
+.stg:before{content:"";position:absolute;left:-5px;top:calc(5vh + 1.4em);width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--cy)}
+.stg .num{font:700 clamp(70px,11vw,170px)/.8 'Space Grotesk';color:transparent;-webkit-text-stroke:1px rgba(0,217,255,.55)}
+.stg h3{font-size:clamp(24px,3vw,44px);margin-bottom:10px}
+.stg:nth-child(even){margin-left:6vw}
+.stg p{color:var(--tx2);max-width:460px}
+/* telegram */
+#tg{background:linear-gradient(var(--bg),var(--bg2) 50%,var(--bg));padding:18vh var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;overflow:hidden}
+.phone{width:min(330px,80vw);margin:0 auto;border-radius:44px;padding:11px;background:#1b2538;box-shadow:0 0 0 1px #34415a,0 60px 120px rgba(40,120,255,.25);transform:rotate(-5deg)}
+.scr{border-radius:34px;background:#0e1621;overflow:hidden;min-height:560px}
+.bar{padding:16px 18px;background:#17212b;display:flex;gap:12px;align-items:center;border-bottom:1px solid #0b121a}
+.bar i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--cy))}
+.bar b{font:500 14px Inter;display:block;line-height:1.2}.bar small{color:#6d7f8f;font-size:11px}
+.msgs{padding:22px 14px;display:flex;flex-direction:column;gap:18px}
+.msg{background:#182533;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:13px;line-height:1.6;max-width:92%}
+.msg strong{font:700 12px 'Space Grotesk';letter-spacing:.08em;display:block;margin-bottom:6px;color:var(--cy)}
+.msg.out strong{color:#ffb86b}
+.msg time{display:block;text-align:right;font-size:10px;color:#6d7f8f}
+.ill{text-align:center;font-size:11px;color:#6d7f8f;letter-spacing:.14em;text-transform:uppercase}
+/* excel */
+#xl{padding:16vh var(--pad)}
+#xl .head{max-width:900px;margin-bottom:8vh}
+.sheet{border:1px solid var(--line);background:#0c1322;overflow-x:auto;transform-origin:50% 0}
+.sheet table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.sheet th,.sheet td{padding:14px 18px;border:1px solid var(--line);text-align:left;white-space:nowrap}
+.sheet th{font:500 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--cy);background:#0f192b}
+.sheet td:first-child{color:var(--tx2);font-variant-numeric:tabular-nums}
+.sheet .ok{color:#6ee7a5}.sheet .pa{color:#ffd37a}
+.sheet caption{caption-side:bottom;padding:12px;font-size:11px;color:var(--tx2);text-align:left}
+/* lake */
+#lake{background:var(--navy);padding:18vh var(--pad)}
+#lake .cols{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin:8vh 0}
+.pair{border-top:1px solid var(--line);padding-top:20px}
+.pair h3{font-size:clamp(26px,3vw,44px);margin:10px 0}
+.pipe{display:flex;align-items:stretch;border-top:1px solid var(--cy);border-bottom:1px solid var(--line)}
+.pipe div{flex:1;padding:28px 18px;position:relative;font:500 clamp(13px,1.4vw,20px)/1.2 'Space Grotesk'}
+.pipe div+div{border-left:1px solid var(--line)}
+.pipe small{display:block;font:300 11px Inter;color:var(--tx2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.pipe .hl{background:linear-gradient(rgba(0,217,255,.1),transparent)}
+/* next */
+#next{padding:20vh var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.road{list-style:none;border-top:1px solid var(--line)}
+.road li{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);font:500 clamp(22px,2.8vw,40px) 'Space Grotesk';letter-spacing:-.02em}
+.road li small{font:400 10px Inter;letter-spacing:.18em;color:var(--cy);text-transform:uppercase;border:1px solid rgba(0,217,255,.4);padding:4px 10px;border-radius:99px}
+.note{margin-top:22px;font-size:13px;color:var(--tx2)}
+/* arch */
+#arch{padding:14vh var(--pad);background:var(--bg2)}
+.arch{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:8vh}
+.nd{border:1px solid var(--line);padding:14px 30px;font:500 15px 'Space Grotesk';background:var(--bg);text-align:center;min-width:240px}
+.nd small{display:block;font:300 11px Inter;color:var(--tx2)}
+.vl{width:1px;height:44px;background:linear-gradient(var(--cy),var(--bl));transform-origin:top}
+.fan{width:min(900px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;padding-top:40px}
+.fan:before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:40px;border:1px solid var(--cy);border-bottom:0;border-radius:0}
+.fan:after{content:"";position:absolute;top:-44px;left:50%;height:44px;width:1px;background:var(--cy)}
+.fan .nd{min-width:0;border-color:rgba(0,217,255,.4)}
+.fan .nd:before{content:"";position:absolute;top:-40px;left:50%;height:40px;width:1px;background:var(--cy)}
+.fan .nd{position:relative}
+/* team */
+#team{padding:18vh var(--pad)}
+.people{display:grid;grid-template-columns:1.2fr .9fr 1.1fr;gap:3vw;margin-top:10vh;align-items:start}
+.person:nth-child(2){margin-top:12vh}.person:nth-child(3){margin-top:4vh}
+.person .ph{aspect-ratio:3/4;overflow:hidden;background:var(--bg2);position:relative}
+.person img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform 1.2s}
+.person:hover img{filter:none;transform:scale(1.04)}
+.person h3{font-size:clamp(24px,2.6vw,38px);margin:18px 0 6px}
+.person a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cy);text-decoration:none;border-bottom:1px solid currentColor}
+/* final */
+#final{min-height:100svh;display:grid;place-items:center;text-align:center;padding:20vh var(--pad) 10vh;position:relative;overflow:hidden;
+background:radial-gradient(50% 50% at 50% 100%,rgba(40,120,255,.3),transparent 70%),var(--bg)}
+#final .bgimg{position:absolute;inset:0;opacity:.18}
+#final .bgimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4)}
+#final>div{position:relative;max-width:1100px}
+#final h2{font-size:clamp(34px,6vw,92px);margin-bottom:34px}
+#final p{max-width:640px;margin:0 auto 12vh;color:var(--tx2);font-size:clamp(16px,1.4vw,20px)}
+.big{font:700 clamp(54px,14vw,240px)/.85 'Space Grotesk';letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--cy)}
+.foot{margin-top:7vh;font-size:12px;color:var(--tx2);display:flex;flex-direction:column;gap:14px;align-items:center}
+.foot .lk{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.foot a{text-decoration:none;color:var(--tx)}
+#top{background:none;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:10px 22px;font:inherit;font-size:12px;cursor:pointer;margin-top:10px}
+#top:hover{border-color:var(--cy);color:var(--cy)}
+.ph-note{position:absolute;inset:auto 0 0 0;padding:8px 12px;font-size:10px;background:rgba(8,12,22,.8);color:var(--tx2);letter-spacing:.08em}
+/* responsive */
+@media(max-width:900px){
+ nav ul{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);padding:10px var(--pad) 20px;display:none;border-bottom:1px solid var(--line)}
+ nav ul.open{display:flex}nav li a{display:block;padding:14px 0;font-size:16px}#burger{display:block}
+ #hero,#intro,#tg,#next,#flow .top,#lake .cols{grid-template-columns:1fr}
+ #hero{padding-top:110px}.hero-img{order:-1;max-width:420px;margin:0 auto}
+ .hw-wrap{grid-template-columns:1fr;padding:0}
+ .stage{height:42svh;z-index:2;background:linear-gradient(var(--navy) 85%,transparent);padding:0 var(--pad)}
+ .stage .frame{max-height:36svh;aspect-ratio:auto;height:36svh}
+ .steps .st{min-height:70svh;padding:0 var(--pad);max-width:none}
+ .track{margin-left:0}.stg{grid-template-columns:1fr;padding-left:28px;gap:0}.stg:nth-child(even){margin-left:0}.stg .num{font-size:64px;margin-bottom:8px}
+ .pipe{flex-direction:column}.pipe div+div{border-left:0;border-top:1px solid var(--line)}
+ .people{grid-template-columns:1fr}.person:nth-child(n){margin-top:0}
+ .fan{grid-template-columns:1fr}.fan:before{display:none}.fan .nd:before{display:none}.fan:after{top:-44px}
+ .phone{transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!--
+ ============ دليل التعديل (كل المسارات واللينكات هنا في الـ HTML مش في الجافاسكريبت) ============
+ حط الصور في فولدر "images" جنب ملف index.html بالأسماء دي (أو غيّر src في الأماكن المكتوبة تحتها):
+   images/arduino-uno.jpg   (بتظهر في الهيرو وفي فصل الهاردوير الأول - ابحث عن arduino-uno.jpg)
+   images/rc522.jpg         (قسم الفكرة + فصل RC522)
+   images/rfid-cards.jpg    images/breadboard.jpg    images/buzzer.jpg    images/jumper-wires.jpg
+   images/final-bg.jpg      (خلفية آخر الصفحة)
+   images/team/yousef.jpg   images/team/abdulla.jpg  images/team/momoud.jpg
+ لينكات LinkedIn: ابحث عن YOUR_ واستبدل كل واحد باللينك الكامل (مرتين لكل شخص: قسم الفريق + الفوتر).
+ لو صورة ماظهرتش هيظهر مربع مكتوب عليه اسمها = المسار غلط.
+ ==================================================================================================
+-->
+<div id="prog"></div>
+<nav>
+ <a class="logo" href="#hero">NFC ATTEND</a>
+ <button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+ <ul id="menu"><li><a href="#intro">Idea</a></li><li><a href="#hw">Hardware</a></li><li><a href="#flow">Workflow</a></li><li><a href="#lake">Data Lake</a></li><li><a href="#arch">Architecture</a></li><li><a href="#team">Team</a></li></ul>
+</nav>
+
+<header id="hero">
+ <div>
+  <p class="label">Engineering · IoT · Embedded Systems</p>
+  <h1 class="sg"><span class="ln"><span>NFC</span></span><span class="ln"><span><em>ATTEND</em></span></span></h1>
+  <p class="sub">A Smarter Approach to Attendance Management.</p>
+  <p class="muted" style="max-width:520px">Bringing RFID technology, embedded systems, real-time communication, and intelligent data management together.</p>
+ </div>
+ <div class="hero-img">
+  <!-- مسار صورة Arduino UNO: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="image-7-1024x683.png" data-label="Arduino UNO" alt="Arduino UNO R3 microcontroller board" fetchpriority="high">
+  <span class="tag t1">Arduino UNO R3</span><span class="tag t2">RFID RC522 · 13.56 MHz</span>
+ </div>
+ <div class="scroll"><i></i>Scroll</div>
+</header>
+
+<section id="intro">
+ <div class="vis"><!-- مسار صورة RFID RC522: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="rf.webp" data-label="RFID RC522" alt="RFID RC522 reader module" loading="lazy"><b>RFID / 13.56 MHz</b></div>
+ <div>
+  <p class="label">01 — The Idea</p>
+  <h2 class="h2" style="margin-top:22px"><span class="ln"><span>Attendance,</span></span><span class="ln"><span>Reimagined.</span></span></h2>
+  <p class="lead rv">NFC Attend is an RFID-based smart attendance management system designed to automate attendance and departure registration through connected embedded hardware and data management.</p>
+  <div class="keys rv"><span>RFID identification</span><span>Automated recording</span><span>Check-in / check-out</span><span>Telegram</span><span>Excel storage</span><span>Raw Data Lake</span></div>
+ </div>
+</section>
+
+<section id="hw">
+ <div class="head"><p class="label">02 — The Hardware</p><h2 class="h2" style="margin-top:22px">Built With Hardware. Connected Through Intelligence.</h2></div>
+ <div class="hw-wrap">
+  <div class="stage"><div class="frame">
+   <span class="cnt"><b id="cn">01</b> / 06</span>
+   <!-- مسار صورة Arduino UNO: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="uno.jpg" data-label="Arduino UNO" alt="Arduino UNO R3" class="on">
+   <!-- مسار صورة RFID RC522: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="RFID.jpg" data-label="RFID RC522" alt="RFID RC522 module" loading="lazy">
+   <!-- مسار صورة RFID Cards: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="tags.avif" data-label="RFID Cards" alt="RFID cards" loading="lazy">
+   <!-- مسار صورة Breadboard: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="breadboard.webp" data-label="Breadboard" alt="Solderless breadboard" loading="lazy">
+   <!-- مسار صورة Buzzer: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="Buzzer.avif" data-label="Buzzer" alt="Electronic buzzer" loading="lazy">
+   <!-- مسار صورة Jumper Wires: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="JUM.jpg" data-label="Jumper Wires" alt="Jumper wires" loading="lazy">
+  </div></div>
+  <div class="steps">
+   <article class="st"><span class="n">01 / CONTROLLER</span><h3>Arduino UNO</h3><p>The Arduino UNO acts as the central controller, receiving information from the RFID reader and managing the attendance process.</p><div class="spec"><span>ATmega328P</span><span>5V logic</span><span>SPI</span></div></article>
+   <article class="st"><span class="n">02 / READER</span><h3>RFID RC522</h3><p>The RFID RC522 module reads RFID cards and retrieves their unique identification numbers through contactless communication.</p><div class="spec"><span>MFRC522</span><span>13.56 MHz</span><span>Contactless</span></div></article>
+   <article class="st"><span class="n">03 / IDENTITY</span><h3>RFID Cards</h3><p>Each card contains a unique identifier that allows the system to distinguish users.</p><div class="spec"><span>Unique UID</span><span>Passive</span></div></article>
+   <article class="st"><span class="n">04 / PLATFORM</span><h3>Breadboard</h3><p>The breadboard provides a practical platform for connecting and testing the electronic components.</p><div class="spec"><span>Solderless</span><span>Prototyping</span></div></article>
+   <article class="st"><span class="n">05 / FEEDBACK</span><h3>Buzzer</h3><p>The buzzer provides audible feedback during the scanning process.</p><div class="spec"><span>Audible</span><span>Scan confirmation</span></div></article>
+   <article class="st"><span class="n">06 / CONNECTION</span><h3>Jumper Wires</h3><p>Jumper wires establish the electrical connections between the Arduino, RFID reader, and other hardware components.</p><div class="spec"><span>Signal</span><span>Power</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="flow">
+ <div class="top"><div><p class="label">03 — The Workflow</p><h2 class="h2" style="margin-top:22px">From a Simple Scan to an Organized Record.</h2></div><p class="muted">Seven stages, one continuous line — from the moment a card touches the reader to the moment the data is safely preserved.</p></div>
+ <div class="track"><div class="rail"><i></i></div>
+  <div class="stg"><div class="num">01</div><div><h3>Card Scanning</h3><p>The user scans an RFID card using the RC522 module.</p></div></div>
+  <div class="stg"><div class="num">02</div><div><h3>Identification</h3><p>The Arduino receives the card's unique identifier.</p></div></div>
+  <div class="stg"><div class="num">03</div><div><h3>Processing</h3><p>The system checks the scanning sequence.</p></div></div>
+  <div class="stg"><div class="num">04</div><div><h3>Attendance Registration</h3><p>The first scan records check-in.</p></div></div>
+  <div class="stg"><div class="num">05</div><div><h3>Departure Registration</h3><p>The second scan records check-out.</p></div></div>
+  <div class="stg"><div class="num">06</div><div><h3>Communication &amp; Storage</h3><p>The relevant information is sent to Telegram and stored in Excel.</p></div></div>
+  <div class="stg"><div class="num">07</div><div><h3>Raw Data Preservation</h3><p>Original incoming data is preserved separately in the Data Lake.</p></div></div>
+ </div>
+</section>
+
+<section id="tg">
+ <div><p class="label">04 — Telegram</p><h2 class="h2" style="margin:22px 0 32px">Connected Beyond the Hardware.</h2>
+  <p class="muted rv" style="max-width:520px">Whenever an RFID card is scanned, the system sends the corresponding attendance information through its connected Telegram Bot.</p></div>
+ <div class="phone" aria-label="Illustrative Telegram messages"><div class="scr">
+  <div class="bar"><i></i><div><b>NFC Attend Bot</b><small>bot</small></div></div>
+  <div class="msgs">
+   <div class="ill">Illustrative example</div>
+   <div class="msg"><strong>ATTENDANCE RECORDED</strong>User: Ahmed<br>Card ID: RFID_001<br>Status: Check-in<br>Time: 08:15 AM<time>08:15</time></div>
+   <div class="msg out"><strong>DEPARTURE RECORDED</strong>User: Ahmed<br>Card ID: RFID_001<br>Status: Check-out<br>Time: 03:30 PM<time>15:30</time></div>
+   <div class="ill">Not live messages</div>
+  </div></div></div>
+</section>
+
+<section id="xl">
+ <div class="head"><p class="label">05 — Excel</p><h2 class="h2" style="margin:22px 0 28px">Every Record Has Its Place.</h2>
+  <p class="muted" style="max-width:620px">The project creates and maintains an Excel file for storing attendance information.</p></div>
+ <div class="sheet"><table>
+  <caption>Illustrative layout — sample values only.</caption>
+  <thead><tr><th>User Name</th><th>RFID Card ID</th><th>Date</th><th>Check-in Time</th><th>Check-out Time</th><th>Attendance Status</th></tr></thead>
+  <tbody>
+   <tr><td>Ahmed</td><td>RFID_001</td><td>2026-01-12</td><td>08:15 AM</td><td>03:30 PM</td><td class="ok">Complete</td></tr>
+   <tr><td>Sara</td><td>RFID_002</td><td>2026-01-12</td><td>08:42 AM</td><td>03:28 PM</td><td class="ok">Complete</td></tr>
+   <tr><td>Omar</td><td>RFID_003</td><td>2026-01-12</td><td>09:05 AM</td><td>—</td><td class="pa">Checked in</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="lake">
+ <p class="label">06 — The Data Lake</p>
+ <h2 class="h2" style="margin:22px 0 32px;max-width:1200px">Preserving the Raw. Preparing for What Comes Next.</h2>
+ <p class="muted" style="max-width:720px">In addition to structured Excel records, NFC Attend preserves the original raw data received from the Arduino in a separate Data Lake. This allows the original incoming data to remain available for future processing and analysis.</p>
+ <div class="cols">
+  <div class="pair"><p class="label">Structured Data</p><h3>Organized, readable.</h3><p class="muted">Organized attendance records in Excel.</p></div>
+  <div class="pair"><p class="label">Raw Data</p><h3>Original, untouched.</h3><p class="muted">Original incoming information preserved independently.</p></div>
+ </div>
+ <div class="pipe">
+  <div><small>Source</small>Arduino</div><div><small>Stream</small>Raw Incoming Data</div><div class="hl"><small>Storage</small>Data Lake</div><div><small>Future</small>Data Processing</div><div><small>Future</small>Advanced Analytics</div>
+ </div>
+</section>
+
+<section id="next">
+ <div><p class="label">07 — What's Next</p><h2 class="h2" style="margin-top:22px">The Foundation Is Built. The Learning Continues.</h2>
+  <p class="muted" style="margin-top:28px;max-width:480px">The team is currently learning Python data-processing libraries, particularly Pandas.</p></div>
+ <div style="align-self:center"><ul class="road">
+  <li>Data Cleaning<small>Future goal</small></li><li>Data Transformation<small>Future goal</small></li><li>Attendance Analytics<small>Future goal</small></li><li>Data Visualization<small>Future goal</small></li><li>Automated Reporting<small>Future goal</small></li></ul>
+  <p class="note">Pandas is not yet integrated into the current system.</p></div>
+</section>
+
+<section id="arch">
+ <p class="label">08 — Architecture</p><h2 class="h2" style="margin-top:22px">One Scan. Three Destinations.</h2>
+ <div class="arch">
+  <div class="nd">RFID Card</div><div class="vl"></div>
+  <div class="nd">RFID RC522</div><div class="vl"></div>
+  <div class="nd">Arduino UNO</div><div class="vl"></div>
+  <div class="nd">Identification &amp; Processing</div><div class="vl"></div>
+  <div class="nd">Attendance / Departure Logic</div><div class="vl" style="height:44px"></div>
+  <div class="fan">
+   <div class="nd">Telegram Bot<small>Notifications</small></div>
+   <div class="nd">Excel<small>Structured Records</small></div>
+   <div class="nd">Data Lake<small>Raw Data Preservation</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="team">
+ <p class="label">09 — Team</p><h2 class="h2" style="margin-top:22px">The People Behind NFC Attend.</h2>
+ <div class="people">
+  <div class="person"><div class="ph">
+   <!-- مسار صورة Yousef Shaheen: حطها في images/team/ وغيّر الاسم لو لزم -->
+   <img src="shaheen.jpeg" data-label="Photo: Yousef Shaheen" alt="Portrait of Yousef Shaheen" loading="lazy"></div>
+   <h3>Yousef Shaheen</h3>
+   <!-- لينك LinkedIn بتاع Yousef Shaheen: امسح YOUR_... واكتب اللينك الكامل -->
+   <a href="https://www.linkedin.com/in/yousef-shaheen-5b3a433b7" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <div class="person"><div class="ph">
+   <!-- مسار صورة Abdulla Ahmed: حطها في images/team/ وغيّر الاسم لو لزم -->
+   <img src="abdaa.jpeg" data-label="Photo: Abdulla Ahmed" alt="Portrait of Abdulla Ahmed" loading="lazy"></div>
+   <h3>Abdulla Ahmed</h3>
+   <!-- لينك LinkedIn بتاع Abdulla Ahmed: امسح YOUR_... واكتب اللينك الكامل -->
+   <a href="https://www.linkedin.com/in/abdullah-ahmed-shehatah?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <div class="person"><div class="ph">
+   <!-- مسار صورة Momoud: حطها في images/team/ وغيّر الاسم لو لزم -->
+   <img src="el.jpeg" data-label="Photo: Momoud" alt="Portrait of Momoud" loading="lazy"></div>
+   <h3>Momoud Elgazar</h3>
+   <!-- لينك LinkedIn بتاع Momoud: امسح YOUR_... واكتب اللينك الكامل -->
+   <a href="https://linkedin.com/in/iprof0" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+ </div>
+</section>
+
+<footer id="final">
+ <div class="bgimg"><!-- مسار صورة Final background: غيّر الاسم لو الملف اسمه مختلف -->
+<img src="NFC Attend RFID Demo Setup.png" data-label="Final background" alt="" loading="lazy"></div>
+ <div>
+  <h2 class="sg">More Than Attendance. A Step Toward Intelligent Systems.</h2>
+  <p>NFC Attend represents our exploration of embedded systems, RFID technology, IoT, automation, and data management. It is a practical step toward building more connected and intelligent solutions.</p>
+  <div class="big">NFC ATTEND</div>
+  <div class="foot"><span>Designed &amp; Developed by the NFC Attend Team.</span><div class="lk">
+   <!-- لينكات LinkedIn في الفوتر: نفس لينكات الفريق فوق -->
+   <a href="https://www.linkedin.com/in/yousef-shaheen-5b3a433b7" target="_blank" rel="noopener">Yousef Shaheen</a>
+   <a href="https://www.linkedin.com/in/abdullah-ahmed-shehatah?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">Abdulla Ahmed</a>
+   <a href="https://linkedin.com/in/iprof0" target="_blank" rel="noopener">Momoud</a></div><button id="top">↑ Back to top</button></div>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const ph = t => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><rect width='600' height='600' fill='#101827'/><path d='M0 300H600M300 0V600' stroke='#1d2b45'/><rect x='150' y='200' width='300' height='200' fill='none' stroke='#00D9FF' stroke-dasharray='6 8'/><text x='300' y='310' fill='#A1ADBD' font-family='sans-serif' font-size='22' text-anchor='middle'>${t}</text></svg>`);
+// لو مسار صورة غلط، يظهر placeholder باسمها (التعديل بيتم في الـ HTML مش هنا)
+$$("img[data-label]").forEach(i=>{
+ const fail=()=>{ if(i.dataset.f)return; i.dataset.f=1; i.src=ph(i.dataset.label+" - check path in HTML");
+  const box=i.closest(".ph"); if(box&&!$(".ph-note",box))box.insertAdjacentHTML("beforeend",'<span class="ph-note">Placeholder - set the photo path in the HTML</span>')};
+ i.addEventListener("error",fail); if(i.complete&&i.naturalWidth===0)fail();
+});
+// لينكات LinkedIn اللي لسه YOUR_ تتعطل لحد ما تتغير
+$$('a[href^="YOUR_"]').forEach(a=>{a.removeAttribute("href");a.style.opacity=.5;a.title="Add the LinkedIn link in the HTML"});
+
+const burger=$("#burger"),menu=$("#menu");
+burger.onclick=()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+let lenis=null;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* active hardware image works even without motion */
+const imgs=$$(".stage img"), cn=$("#cn");
+function setActive(i){imgs.forEach((m,j)=>m.classList.toggle("on",i===j));cn.textContent="0"+(i+1)}
+
+window.addEventListener("load",()=>{
+ if(!window.gsap||!window.ScrollTrigger){imgs.forEach(m=>m.classList.add("on"));return}
+ gsap.registerPlugin(ScrollTrigger);
+ $$(".st").forEach((s,i)=>ScrollTrigger.create({trigger:s,start:"top 55%",end:"bottom 55%",onToggle:t=>t.isActive&&setActive(i)}));
+ if(reduce){return}
+
+ if(window.Lenis){
+  lenis=new Lenis({duration:1.1,smoothWheel:true});
+  lenis.on("scroll",ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{offset:0});menu.classList.remove("open")}}));
+  $("#top").onclick=()=>lenis.scrollTo(0);
+ }else{$("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"})}
+
+ gsap.to("#prog",{scaleX:1,ease:"none",scrollTrigger:{scrub:0.2,start:0,end:"max"}});
+
+ // hero
+ gsap.from("#hero .ln>span",{yPercent:110,duration:1.3,ease:"power4.out",stagger:.12,delay:.2});
+ gsap.from("#hero .label,#hero .sub,#hero p.muted",{y:30,opacity:0,duration:1,stagger:.12,delay:.7,ease:"power3.out"});
+ gsap.from(".hero-img img",{scale:.8,opacity:0,rotate:-8,duration:1.6,ease:"power3.out",delay:.3});
+ gsap.to(".hero-img img",{yPercent:12,rotate:6,scale:1.08,ease:"none",scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to("#hero h1",{yPercent:-25,opacity:.2,ease:"none",scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:true}});
+
+ // intro: mask reveal + scale
+ gsap.fromTo("#intro .vis",{clipPath:"inset(30% 30% 30% 30%)"},{clipPath:"inset(0% 0% 0% 0%)",ease:"none",scrollTrigger:{trigger:"#intro",start:"top 85%",end:"top 25%",scrub:true}});
+ gsap.to("#intro .vis img",{scale:1,ease:"none",scrollTrigger:{trigger:"#intro",start:"top 85%",end:"bottom 30%",scrub:true}});
+
+ // headings and generic reveals
+ $$(".h2, #final h2").forEach(h=>gsap.from(h,{y:60,opacity:0,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 88%"}}));
+ $$(".rv,.pair,.person,.note").forEach(e=>gsap.from(e,{y:40,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 90%"}}));
+
+ // hardware: text progressive + parallax on frame
+ $$(".st").forEach(s=>gsap.from(s.children,{y:40,opacity:0,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:s,start:"top 65%"}}));
+ gsap.from(".stage .frame",{clipPath:"inset(0 0 100% 0)",duration:1.4,ease:"power3.out",scrollTrigger:{trigger:"#hw .hw-wrap",start:"top 70%"}});
+
+ // workflow line draw
+ gsap.to(".rail i",{scaleY:1,ease:"none",scrollTrigger:{trigger:".track",start:"top 60%",end:"bottom 60%",scrub:true}});
+ $$(".stg").forEach(s=>{
+  gsap.from($(".num",s),{x:-60,opacity:0,ease:"none",scrollTrigger:{trigger:s,start:"top 90%",end:"top 50%",scrub:true}});
+  gsap.from(s.lastElementChild,{y:40,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:s,start:"top 75%"}});
+ });
+
+ // telegram
+ gsap.from(".phone",{y:140,rotate:6,opacity:0,ease:"none",scrollTrigger:{trigger:"#tg",start:"top 80%",end:"top 20%",scrub:true}});
+ gsap.from(".msg",{y:30,opacity:0,scale:.95,stagger:.4,duration:.8,scrollTrigger:{trigger:".phone",start:"top 50%"}});
+
+ // excel
+ gsap.from(".sheet",{y:80,opacity:0,rotateX:12,duration:1.3,ease:"power3.out",scrollTrigger:{trigger:".sheet",start:"top 85%"}});
+ gsap.from(".sheet tbody tr",{opacity:0,x:-30,stagger:.2,duration:.8,scrollTrigger:{trigger:".sheet",start:"top 70%"}});
+
+ // data lake
+ gsap.from(".pipe div",{opacity:0,y:40,stagger:.15,duration:.9,scrollTrigger:{trigger:".pipe",start:"top 85%"}});
+
+ // roadmap
+ gsap.from(".road li",{opacity:0,x:60,stagger:.12,duration:.9,scrollTrigger:{trigger:".road",start:"top 85%"}});
+
+ // architecture
+ const tl=gsap.timeline({scrollTrigger:{trigger:".arch",start:"top 75%",end:"bottom 70%",scrub:.6}});
+ $$(".arch>.nd,.arch>.vl,.fan .nd").forEach(e=>tl.from(e,e.classList.contains("vl")?{scaleY:0,duration:.5}:{opacity:0,y:20,duration:.5}));
+
+ // final
+ gsap.from(".big",{yPercent:30,opacity:0,ease:"none",scrollTrigger:{trigger:".big",start:"top 100%",end:"top 60%",scrub:true}});
+ gsap.fromTo("#final .bgimg img",{scale:1.25},{scale:1,ease:"none",scrollTrigger:{trigger:"#final",start:"top bottom",end:"bottom bottom",scrub:true}});
+});
+if(reduce){$("#top").onclick=()=>scrollTo(0,0)}
+</script>
+</body>
+</html>
